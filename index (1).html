@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>جهان قدرت‌ها | بازی راهبردی</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--line:#293b55;--text:#edf3fb;--muted:#9db0c8;--gold:#e8b44d;--green:#47c69a;--red:#ef7373;--blue:#69aef7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1b3150 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#233650;color:var(--text)}button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:#a87925;border-color:#d6a64a;color:#fff}.danger{background:#6b3039}
+.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.sidebar{background:#0d1726;border-left:1px solid var(--line);padding:20px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-size:21px;font-weight:bold;color:var(--gold)}.sub{color:var(--muted);font-size:12px;margin-bottom:20px}.nav{display:grid;gap:6px}.nav button{text-align:right;background:transparent;border-color:transparent;color:#c6d4e5}.nav button.active,.nav button:hover{background:var(--panel2);border-color:var(--line);color:white}
+.main{padding:24px;max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.top h1{font-size:24px;margin:0}.muted{color:var(--muted);font-size:13px}.pill,.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.card h3{margin:0 0 12px;font-size:16px}.stat{font-size:25px;font-weight:bold}.gold{color:var(--gold)}.green{color:var(--green)}.blue{color:var(--blue)}.red{color:var(--red)}.section{margin-top:20px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rowline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #26364d;align-items:center}.rowline:last-child{border:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input,select,textarea{width:100%;background:#0c1625;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;margin:5px 0 12px}label{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:normal}.country-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.country{text-align:right;background:#17263a}.country.selected{border-color:var(--gold)}.bar{height:9px;background:#293b55;border-radius:20px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--green)}.notice{border-right:3px solid var(--gold);background:#292719;padding:11px 14px;border-radius:8px;color:#f2dca9;font-size:13px}.empty{color:var(--muted);padding:18px;text-align:center}.toast{position:fixed;bottom:18px;left:18px;background:#20354e;border:1px solid #45617e;padding:12px 16px;border-radius:10px;display:none;z-index:5;max-width:90vw}.auth{max-width:560px;margin:35px auto}.auth-tabs{display:flex;gap:8px;margin-bottom:12px}.small{font-size:12px;padding:5px 9px}footer{margin-top:25px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.country-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.app{display:block}.sidebar{position:fixed;z-index:4;bottom:0;top:auto;height:auto;width:100%;padding:7px;border:0;border-top:1px solid var(--line)}.brand,.sub{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;font-size:11px;padding:8px}.main{padding:17px 13px 90px}.top h1{font-size:20px}.card{padding:13px}.stat{font-size:21px}.three{grid-template-columns:1fr}.country-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">🌐 جهان قدرت‌ها</div><div class="sub">بازی راهبردی مدیریت کشورها</div>
+ <nav class="nav" id="nav">
+  <button data-page="dashboard" class="active">🏠 داشبورد</button><button data-page="profile">👤 پروفایل</button>
+  <button data-page="economy">🏭 اقتصاد</button><button data-page="diplomacy">🤝 دیپلماسی</button>
+  <button data-page="trade">💱 تجارت</button><button data-page="rankings">🏆 رتبه‌بندی</button>
+  <button data-page="guide">📘 راهنما</button><button data-page="settings">⚙️ تنظیمات اتصال</button>
+ </nav>
+</aside>
+<main class="main">
+ <div class="top"><div><h1 id="pageTitle">داشبورد کشور</h1><div class="muted" id="dateText">جهان بازی در انتظار تصمیم‌های توست</div></div><div><span class="pill" id="playerTag">مهمان</span> <button class="small" id="logoutBtn" onclick="logout()" hidden>خروج</button></div></div>
+ <div id="content"></div><footer>جهان قدرت‌ها · نسخه متصل به API</footer>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const DEFAULT_API = "";
+let apiBase = (localStorage.getItem("jahanApiBase") || DEFAULT_API).replace(/\/+$/,"");
+let token = localStorage.getItem("jahanToken") || "";
+let me = null, countries = [], leaderboardData = [], allianceRequests = [];
+let page = "dashboard";
+const pages={dashboard:"داشبورد کشور",profile:"پروفایل کشور",economy:"اقتصاد و زیرساخت",diplomacy:"دیپلماسی و اتحاد",trade:"تجارت کشورها",rankings:"رتبه‌بندی",guide:"راهنما و قوانین",settings:"تنظیمات اتصال"};
+const countryNames=["ایران","آمریکا","روسیه","چین","آلمان","فرانسه","انگلیس","ژاپن","ترکیه","ایتالیا","برزیل","هند","پاکستان","عربستان","کره جنوبی","کره شمالی","اوکراین","مصر","عراق","اسپانیا","کانادا","استرالیا","لهستان","مکزیک","پرتغال"];
+const buildings=[["farm","مزرعه"],["factory","کارخانه"],["hospital","بیمارستان"],["school","مدرسه"]];
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",3200)}
+function fmt(n){return Number(n||0).toLocaleString("fa-IR")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function api(path,options={}){
+ if(!apiBase)throw new Error("ابتدا آدرس API را در تنظیمات اتصال وارد کن.");
+ const headers={"Content-Type":"application/json",...(options.headers||{})};
+ if(token)headers.Authorization="Bearer "+token;
+ let response;
+ try{response=await fetch(apiBase+path,{...options,headers})}catch(e){throw new Error("اتصال به سرور برقرار نشد. آدرس API و وضعیت سرور را بررسی کن.")}
+ let data;try{data=await response.json()}catch{data={detail:"پاسخ سرور قابل‌خواندن نیست"}}
+ if(!response.ok){let detail=Array.isArray(data.detail)?data.detail.map(x=>x.msg||"خطای ورودی").join("، "):data.detail;throw new Error(detail||("خطای HTTP "+response.status))}
+ return data;
+}
+function requireLogin(){if(!token){renderAuth();return false}return true}
+async function loadMe(){if(!token){me=null;return}try{me=await api("/me")}catch(e){token="";localStorage.removeItem("jahanToken");me=null;toast("نشست ورود منقضی شده؛ دوباره وارد شو.")}}
+async function refresh(){await loadMe();render()}
+function navTo(p){page=p;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)navTo(b.dataset.page)});
+function renderAuth(){
+ document.getElementById("logoutBtn").hidden=true;document.getElementById("playerTag").textContent="مهمان";
+ document.getElementById("pageTitle").textContent="ورود به جهان قدرت‌ها";
+ document.getElementById("content").innerHTML=`<div class="card auth"><h2>🌐 ورود یا ساخت حساب</h2><p class="muted">برای ذخیره شدن کشور و منابع در سرور، ابتدا وارد حساب شو.</p><div class="auth-tabs"><button class="primary" id="loginTab" onclick="authMode('login')">ورود</button><button id="registerTab" onclick="authMode('register')">ثبت‌نام</button></div><div id="authFields"></div></div>`;
+ authMode("login");
+}
+function authMode(mode){
+ const f=document.getElementById("authFields");if(!f)return;
+ f.innerHTML=mode==="login"?`<label>ایمیل</label><input id="authEmail" type="email" autocomplete="email"><label>رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password"><button class="primary" onclick="login()">ورود</button>`:`<label>نام کاربری</label><input id="authUsername" minlength="3" maxlength="30"><label>ایمیل</label><input id="authEmail" type="email" autocomplete="email"><label>رمز عبور (حداقل ۸ نویسه)</label><input id="authPassword" type="password" minlength="8" autocomplete="new-password"><button class="primary" onclick="register()">ساخت حساب</button>`;
+ document.getElementById("loginTab").classList.toggle("primary",mode==="login");document.getElementById("registerTab").classList.toggle("primary",mode==="register");
+}
+async function login(){try{const data=await api("/login",{method:"POST",body:JSON.stringify({email:document.getElementById("authEmail").value.trim(),password:document.getElementById("authPassword").value})});token=data.access_token;localStorage.setItem("jahanToken",token);await refresh();toast("ورود موفق بود")}catch(e){toast(e.message)}}
+async function register(){try{await api("/register",{method:"POST",body:JSON.stringify({username:document.getElementById("authUsername").value.trim(),email:document.getElementById("authEmail").value.trim(),password:document.getElementById("authPassword").value})});toast("ثبت‌نام موفق بود؛ اکنون وارد شو.");authMode("login")}catch(e){toast(e.message)}}
+function logout(){token="";me=null;localStorage.removeItem("jahanToken");renderAuth();toast("از حساب خارج شدی")}
+function stats(){if(!me||!me.country)return "";return `<div class="grid"><div class="card"><div class="muted">💰 سکه</div><div class="stat gold">${fmt(me.coins)}</div></div><div class="card"><div class="muted">🛢 نفت</div><div class="stat">${fmt(me.oil)}</div></div><div class="card"><div class="muted">❤️ سلامتی</div><div class="stat green">${fmt(me.health)}</div></div><div class="card"><div class="muted">👥 جمعیت</div><div class="stat blue">${fmt(me.population)}</div></div></div>`}
+async function getCountries(){countries=await api("/countries")}
+async function chooseCountry(name){try{await api("/choose-country",{method:"POST",body:JSON.stringify({country_name:name})});await refresh();toast("کشور انتخاب شد")}catch(e){toast(e.message)}}
+async function dashboard(){
+ if(!me.country){await getCountries();return `<div class="card"><h3>انتخاب کشور</h3><p class="muted">یک کشور آزاد برای حساب خود انتخاب کن. هر حساب فقط یک کشور می‌تواند داشته باشد.</p><div class="country-grid">${countries.map(c=>`<button class="country" ${c.available?"":"disabled"} onclick="chooseCountry('${esc(c.name)}')">${esc(c.name)} ${c.available?"· آزاد":"· انتخاب‌شده"}</button>`).join("")}</div></div>`}
+ return `${stats()}<div class="section two"><div class="card"><h3>🏳️ ${esc(me.country)}</h3><div class="rowline"><span>بازیکن</span><b>${esc(me.username)}</b></div><div class="rowline"><span>سطح اقتصاد</span><b>${fmt(me.economy_level)}</b></div><div class="rowline"><span>قدرت نظامی</span><b>${fmt(me.military_power)}</b></div><div class="rowline"><span>سطح فناوری</span><b>${fmt(me.technology_level)}</b></div><div class="actions"><button class="primary" onclick="navTo('economy')">توسعه اقتصاد</button><button onclick="navTo('diplomacy')">دیپلماسی</button></div></div><div class="card"><h3>وضعیت سرور</h3><div class="rowline"><span>حساب</span><b class="green">متصل</b></div><div class="rowline"><span>کشور</span><b>${esc(me.country)}</b></div><div class="rowline"><span>مدیر</span><b>${me.is_admin?"بله":"خیر"}</b></div><button onclick="refresh()">به‌روزرسانی اطلاعات</button></div></div>`;
+}
+function profile(){if(!me.country)return `<div class="card">ابتدا یک کشور انتخاب کن.</div>`;return `${stats()}<div class="card section"><h3>پروفایل</h3>${[["نام کاربری",me.username],["ایمیل",me.email],["کشور",me.country],["سطح اقتصاد",me.economy_level],["قدرت نظامی",me.military_power],["فناوری",me.technology_level],["رضایت",me.happiness],["جمعیت",me.population],["مدیر",me.is_admin?"بله":"خیر"]].map(x=>`<div class="rowline"><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join("")}</div>`}
+async function economy(){
+ if(!me.country)return `<div class="card">ابتدا یک کشور انتخاب کن.</div>`;
+ const e=await api("/economy");
+ return `${stats()}<div class="section two"><div class="card"><h3>اقتصاد کشور</h3><div class="rowline"><span>درآمد ساعتی</span><b class="green">${fmt(e.income_per_hour)} سکه</b></div><div class="rowline"><span>سطح اقتصاد</span><b>${fmt(e.economy_level)}</b></div><div class="actions"><button class="primary" onclick="collectIncome()">دریافت درآمد انباشته</button><button onclick="upgradeEconomy()">ارتقای اقتصاد</button></div><p class="muted">درآمد پس از گذشت هر ساعت قابل دریافت است.</p></div><div class="card"><h3>ساخت زیرساخت</h3><p class="muted">هزینه و نوع ساختمان طبق تنظیمات سرور محاسبه می‌شود.</p>${buildings.map(([id,name])=>`<div class="rowline"><span>${name}</span><button class="small" onclick="build('${id}')">ساخت</button></div>`).join("")}</div></div>`;
+}
+async function collectIncome(){try{const d=await api("/economy/collect",{method:"POST"});await refresh();toast("دریافت شد: "+fmt(d.earned)+" سکه")}catch(e){toast(e.message)}}
+async function upgradeEconomy(){try{const d=await api("/development/upgrade",{method:"POST"});await refresh();toast("اقتصاد به سطح "+d.level+" ارتقا یافت")}catch(e){toast(e.message)}}
+async function build(type){try{const d=await api("/development/build",{method:"POST",body:JSON.stringify({building_type:type})});await refresh();toast(d.message)}catch(e){toast(e.message)}}
+async function diplomacy(){
+ if(!me.country)return `<div class="card">ابتدا یک کشور انتخاب کن.</div>`;
+ try{allianceRequests=await api("/diplomacy/requests")}catch(e){allianceRequests=[]}
+ return `${stats()}<div class="section two"><div class="card"><h3>ارسال درخواست اتحاد</h3><label>کشور مقصد</label><select id="allyCountry">${(await api("/countries")).filter(c=>c.name!==me.country&& !c.available).map(c=>`<option>${esc(c.name)}</option>`).join("")}</select><button class="primary" onclick="sendAlliance()">ارسال درخواست</button><p class="muted">فقط کشورهایی که بازیکن دارند قابل انتخاب هستند.</p></div><div class="card"><h3>درخواست‌های دریافتی</h3>${allianceRequests.length?allianceRequests.map(a=>`<div class="rowline"><span>از ${esc(a.from_country)}</span><button class="small primary" onclick="acceptAlliance(${a.id})">پذیرش</button></div>`).join(""):'<div class="empty">درخواستی نداری.</div>'}</div></div>`;
+}
+async function sendAlliance(){try{await api("/diplomacy/alliance",{method:"POST",body:JSON.stringify({receiver_country:document.getElementById("allyCountry").value})});toast("درخواست اتحاد ارسال شد");render()}catch(e){toast(e.message)}}
+async function acceptAlliance(id){try{await api("/diplomacy/accept/"+id,{method:"POST"});toast("اتحاد پذیرفته شد");render()}catch(e){toast(e.message)}}
+async function trade(){if(!me.country)return `<div class="card">ابتدا یک کشور انتخاب کن.</div>`;const cs=(await api("/countries")).filter(c=>c.name!==me.country&&!c.available);return `${stats()}<div class="card section"><h3>انتقال منابع به کشور دیگر</h3><label>کشور مقصد</label><select id="tradeCountry">${cs.map(c=>`<option>${esc(c.name)}</option>`).join("")}</select><label>نوع منبع</label><select id="tradeResource"><option value="coins">سکه</option><option value="oil">نفت</option></select><label>مقدار</label><input id="tradeAmount" type="number" min="1" max="1000000" value="100"><button class="primary" onclick="sendTrade()">ثبت انتقال</button><p class="muted">انتقال فقط بین کشورهایی انجام می‌شود که مالک بازیکن دارند.</p></div>`}
+async function sendTrade(){const amount=Number(document.getElementById("tradeAmount").value);if(!Number.isInteger(amount)||amount<1||amount>1000000)return toast("مقدار باید عدد صحیح بین ۱ تا ۱٬۰۰۰٬۰۰۰ باشد");try{await api("/trade",{method:"POST",body:JSON.stringify({receiver_country:document.getElementById("tradeCountry").value,resource:document.getElementById("tradeResource").value,amount})});await refresh();toast("انتقال منابع انجام شد")}catch(e){toast(e.message)}}
+async function rankings(){leaderboardData=await api("/leaderboard");return `<div class="card section"><h3>🏆 رتبه‌بندی کشورها</h3>${leaderboardData.length?`<table><thead><tr><th>رتبه</th><th>کشور</th><th>سکه</th><th>اقتصاد</th><th>امتیاز</th></tr></thead><tbody>${leaderboardData.map(x=>`<tr><td>#${fmt(x.rank)}</td><td>${esc(x.country)}</td><td>${fmt(x.coins)}</td><td>${fmt(x.economy)}</td><td>${fmt(x.power_score)}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">هنوز کشوری در رتبه‌بندی ثبت نشده است.</div>'}</div>`}
+function guide(){return `<div class="card section"><h3>راهنمای بازی</h3><p>۱. ثبت‌نام کن و وارد حساب شو.</p><p>۲. یک کشور آزاد انتخاب کن.</p><p>۳. از بخش اقتصاد، درآمد را دریافت و سطح اقتصاد را ارتقا بده.</p><p>۴. با کشورهای دیگر درخواست اتحاد بفرست یا منابع انتقال بده.</p><div class="notice">اطلاعات بازی از API و پایگاه داده سرور دریافت می‌شود. برای عملکرد آنلاین، آدرس API باید درست تنظیم شده باشد و سرور در دسترس باشد.</div></div>`}
+function settings(){return `<div class="card section"><h3>تنظیم اتصال به سرور</h3><p class="muted">آدرس اصلی سرویس FastAPI روی Render را وارد کن؛ انتهای آدرس / نگذار. نمونه: https://your-service.onrender.com</p><label>آدرس API</label><input id="apiBaseInput" value="${esc(apiBase)}" placeholder="https://your-service.onrender.com" dir="ltr"><div class="actions"><button class="primary" onclick="saveApi()">ذخیره آدرس</button><button onclick="testApi()">آزمایش اتصال</button></div><p class="muted">وضعیت: ${apiBase?"آدرس تنظیم شده":"آدرس هنوز تنظیم نشده"}</p><p class="muted">اگر مرورگر خطای CORS داد، باید آدرس دامنه فرانت‌اند در تنظیمات CORS فایل app/main.py مجاز شود.</p></div>`}
+function saveApi(){let v=document.getElementById("apiBaseInput").value.trim().replace(/\/+$/,"");if(!/^https?:\/\//i.test(v))return toast("آدرس باید با http:// یا https:// شروع شود");apiBase=v;localStorage.setItem("jahanApiBase",v);toast("آدرس API ذخیره شد");}
+async function testApi(){saveApi();try{const d=await api("/health");toast("اتصال موفق: "+(d.status||"ok"))}catch(e){toast(e.message)}}
+async function render(){
+ document.getElementById("pageTitle").textContent=pages[page]||"جهان قدرت‌ها";document.getElementById("dateText").textContent=new Date().toLocaleString("fa-IR");
+ if(!apiBase&&page!=="settings"){document.getElementById("content").innerHTML=`<div class="card"><h3>اتصال سرور هنوز تنظیم نشده</h3><p class="muted">آدرس سرویس FastAPI را یک‌بار در تنظیمات اتصال وارد کن.</p><button class="primary" onclick="navTo('settings')">تنظیم آدرس API</button></div>`;return}
+ if(!token&&page!=="settings"){renderAuth();return}
+ if(token&&!me)await loadMe();
+ document.getElementById("playerTag").textContent=me?me.username+(me.country?" · "+me.country:""):"مهمان";
+ document.getElementById("logoutBtn").hidden=!token;
+ try{
+  let out;
+  if(page==="dashboard")out=await dashboard();
+  else if(page==="profile")out=profile();
+  else if(page==="economy")out=await economy();
+  else if(page==="diplomacy")out=await diplomacy();
+  else if(page==="trade")out=await trade();
+  else if(page==="rankings")out=await rankings();
+  else if(page==="guide")out=guide();
+  else out=settings();
+  document.getElementById("content").innerHTML=out;
+ }catch(e){document.getElementById("content").innerHTML=`<div class="card"><h3 class="red">خطا در دریافت اطلاعات</h3><p>${esc(e.message)}</p><button onclick="render()">تلاش دوباره</button></div>`}
+}
+(async()=>{if(apiBase&&token)await loadMe();render()})();
+</script>
+</body>
+</html>
